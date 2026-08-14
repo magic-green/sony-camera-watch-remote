@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF0D0D0D">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="设备配对 / Setup"
+            android:textColor="#FFFFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <!-- 配置列表 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="12dp">
+
+            <Spinner
+                android:id="@+id/spProfile"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:minHeight="48dp"
+                android:background="#FF222222" />
+
+            <Button
+                android:id="@+id/btnNew"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="新建"
+                android:textSize="22sp" />
+
+            <Button
+                android:id="@+id/btnDelete"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="删除"
+                android:textSize="22sp" />
+        </LinearLayout>
+
+        <!-- 相机连接 -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="相机 WiFi" android:textColor="#FF80D8FF" android:layout_marginTop="16dp" android:textStyle="bold" android:textSize="22sp"/>
+        <EditText android:id="@+id/etName" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="配置名" android:textColor="#FFFFFFFF" android:textSize="24sp" android:background="#FF222222" android:minHeight="52dp"/>
+        <EditText android:id="@+id/etSsid" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="相机 SSID" android:textColor="#FFFFFFFF" android:textSize="24sp" android:background="#FF222222" android:minHeight="52dp"/>
+        <EditText android:id="@+id/etPwd" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="密码" android:textColor="#FFFFFFFF" android:textSize="24sp" android:background="#FF222222" android:minHeight="52dp"/>
+        <EditText android:id="@+id/etIp" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="IP (默认 192.168.122.1)" android:textColor="#FFFFFFFF" android:textSize="24sp" android:background="#FF222222" android:minHeight="52dp"/>
+        <EditText android:id="@+id/etPort" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="端口 (默认 10000)" android:textColor="#FFFFFFFF" android:textSize="24sp" android:background="#FF222222"
+            android:inputType="number" android:minHeight="52dp"/>
+        <EditText android:id="@+id/etMatch" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="SSID 匹配串 (默认 ILCE)" android:textColor="#FFFFFFFF" android:textSize="24sp" android:background="#FF222222" android:minHeight="52dp"/>
+
+        <!-- 物理键 -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="物理按键" android:textColor="#FF80D8FF" android:layout_marginTop="16dp" android:textStyle="bold" android:textSize="22sp"/>
+        <Button android:id="@+id/btnRecShutter" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="录制快门键（按下你的快门/侧键）" android:textSize="22sp" android:minHeight="56dp"/>
+        <TextView android:id="@+id/tvShutter" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="快门：未设置" android:textColor="#FFCCCCCC" android:textSize="22sp"/>
+        <Button android:id="@+id/btnRecZoom" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="录制变焦（转一下滚轮/滑一下指纹）" android:textSize="22sp" android:minHeight="56dp"/>
+        <TextView android:id="@+id/tvZoom" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="变焦：未设置" android:textColor="#FFCCCCCC" android:textSize="22sp"/>
+
+        <TextView android:id="@+id/tvDevices" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="输入设备列表：" android:textColor="#FF888888" android:textSize="20sp" android:layout_marginTop="8dp"/>
+
+        <!-- Root 模块 -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Root 权限（读取物理键需要）" android:textColor="#FF80D8FF" android:layout_marginTop="16dp" android:textStyle="bold" android:textSize="22sp"/>
+        <Button android:id="@+id/btnRoot" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="一键刷入开机模块（放通 SELinux）" android:textSize="22sp" android:minHeight="56dp"/>
+        <TextView android:id="@+id/tvRoot" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="root 状态：未检测" android:textColor="#FFCCCCCC" android:textSize="22sp"/>
+
+        <Button android:id="@+id/btnSave" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="保存并激活" android:textSize="26sp" android:textStyle="bold"
+            android:background="#FF1B5E20" android:textColor="#FFFFFFFF" android:layout_marginTop="16dp" android:minHeight="60dp"/>
+    </LinearLayout>
+</ScrollView>

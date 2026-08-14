@@ -1,0 +1,26 @@
+# ===== Gradle / 构建产物 =====
+.gradle/
+build/
+app/build/
+**/build/
+
+# ===== 本地配置（含本机 SDK 路径，勿提交）=====
+local.properties
+
+# ===== 编译产物 =====
+*.apk
+*.aar
+*.jar
+*.war
+
+# ===== IDE =====
+.idea/
+*.iml
+*.iml.iml
+
+# ===== 系统 =====
+.DS_Store
+Thumbs.db
+
+# ===== 截图（仅保留 docs/screenshot.png 作为文档图）=====
+scripts/cur_screen*.png
