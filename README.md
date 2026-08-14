@@ -1,5 +1,12 @@
 # A6100 Watch Remote
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Android%20Watch-blue.svg)](https://www.android.com/)
+[![Language](https://img.shields.io/badge/language-Kotlin-7F52FF.svg)](https://kotlinlang.org/)
+[![Camera](https://img.shields.io/badge/camera-Sony%20A6100-black.svg)](https://electronics.sony.com/imaging/interchangeable-lens-cameras/aps-c/p/ilce6100)
+[![Gitee](https://gitee.com/jasonchenauto/sony-camera-watch-remote/badge.svg)](https://gitee.com/jasonchenauto/sony-camera-watch-remote)
+[![GitHub](https://img.shields.io/badge/mirror-GitHub-181717.svg)](https://github.com/magic-green/sony-camera-watch-remote)
+
 > 索尼 ILCE-6100（A6100）智能手表 WiFi 遥控 App —— 在方形 Android 智能手表上取景、变焦、拍照。
 
 ![手表端 UI](docs/screenshot.png)
@@ -150,6 +157,21 @@ adb -s <watch-serial> shell am start -n com.jsaiworld.camerawifi/.MainActivity
   ```
   该规则已写入 `scripts/99-camerainput.sh` 开机自动重放（live 补丁重启即失，必须靠开机脚本）。
 - **JDK 必须 17**；工程仅 `gradlew.bat`，在 Windows 构建。
+
+---
+
+## English
+
+**A6100 Watch Remote** turns a square Android smartwatch (CD_Watch_A, 408×502, API 28) into a wireless live-view shutter & zoom controller for the **Sony ILCE-6100 (A6100)** over the Sony Camera Remote API (REST).
+
+Highlights:
+- **Live view** — parses Sony's private liveview frame format (16-byte header + 120-byte reserved + JPEG); tap the frame to shoot.
+- **Four zoom methods** — screen swipe · **fingerprint swipe** (reads raw `madev` ABS events as D-pad pulses) · side hardware key · W/T circled +/− buttons.
+- **Two-line status bar** — line 1: estimated focal length `≈NNmm` + clock; line 2: exposure mode (A/S/P/M) + flash icon + `F S ISO`.
+- **No app root needed** — physical-key & fingerprint input are read straight from `/dev/input`; an APatch boot script (`scripts/99-camerainput.sh`) relaxes SELinux so the unprivileged app can open the nodes.
+- **Watch GPS** — read and shown on connect (record only; Sony REST API has no `setGeotag`, so it cannot be written into photo EXIF).
+
+See the Chinese sections above for build/setup details.
 
 ---
 
